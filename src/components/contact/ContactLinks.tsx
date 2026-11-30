@@ -1,5 +1,6 @@
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import type { Profile } from '@/types';
+import { siteConfig } from '@/data/site';
 import { SocialIcon } from '@/components/ui/SocialIcon';
 
 export function ContactLinks({ profile }: { profile: Profile }) {
@@ -36,7 +37,7 @@ export function ContactLinks({ profile }: { profile: Profile }) {
         <span>
           <span className="block text-sm font-semibold">Location</span>
           <span className="block text-sm text-fg-muted">
-            {profile.institution}, {profile.location}
+            {profile.contactLocation?.trim() || siteConfig.contactLocation}
           </span>
         </span>
       </li>

@@ -1,6 +1,7 @@
 import { ExternalLink } from 'lucide-react';
 import { useLoaderData } from 'react-router-dom';
 import type { Profile, SocialLink, SocialPlatform } from '@/types';
+import { siteConfig } from '@/data/site';
 import { Button } from '@/components/ui/Button';
 import { useAdmin } from '../AdminContext';
 import { DocumentField, ImageField } from '../components/FileFields';
@@ -52,6 +53,7 @@ function prepare(p: Profile): Profile {
     intro: p.intro.trim(),
     availability: orNull(p.availability),
     email: p.email.trim(),
+    contactLocation: orNull(p.contactLocation),
     focusAreas: cleanList(p.focusAreas),
     socials: p.socials.map((s) => ({ ...s, label: s.label.trim(), href: s.href.trim(), handle: s.handle.trim() })),
     portrait: p.portrait ? { ...p.portrait, alt: p.portrait.alt.trim() } : null,
@@ -140,6 +142,13 @@ export function Component() {
 
         <FormSection title="Contact and links">
           <TextField label="Email for the contact form" type="email" required value={data.email} onChange={(email) => update({ email })} error={errors.email} />
+          <TextField
+            label="Location shown in Contact"
+            value={data.contactLocation}
+            onChange={(contactLocation) => update({ contactLocation })}
+            placeholder={siteConfig.contactLocation}
+            hint={`Leave empty to show “${siteConfig.contactLocation}”.`}
+          />
           <RepeatList
             label="Public links"
             items={data.socials}

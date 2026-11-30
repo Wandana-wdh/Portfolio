@@ -78,6 +78,8 @@ export interface Profile {
   intro: string;
   institution: string;
   location: string;
+  /** Location card in Contact. Empty or missing uses siteConfig.contactLocation. */
+  contactLocation?: string | null;
   availability: string | null;
   portrait: ImageAsset | null;
   /** Path to the CV PDF under /public, or null to disable the Download CV button. */
@@ -364,4 +366,6 @@ export interface SiteConfig {
   description: string;
   ogImage: string | null;
   mediumProfileUrl: string;
+  /** Location shown in Contact until one is saved in /admin. */
+  contactLocation: string;
 }

@@ -9,6 +9,7 @@ export const siteConfig: SiteConfig = {
     'Portfolio of Wandana Herath, a Computer Science undergraduate at the University of Jaffna, Sri Lanka — software projects, credentials, writing and experience.',
   ogImage: null,
   mediumProfileUrl: 'https://medium.com/@wandanaherath.wdh',
+  contactLocation: 'Mihinthale, Sri Lanka',
 };
 
 export const mainNav: NavItem[] = [
