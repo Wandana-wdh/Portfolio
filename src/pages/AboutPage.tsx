@@ -2,6 +2,7 @@ import { ArrowRight, Download, MapPin } from 'lucide-react';
 import { useLoaderData } from 'react-router-dom';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { useProfile } from '@/hooks/useProfile';
+import { cvFileName, downloadUrl } from '@/lib/utils';
 import { AboutDetails } from '@/components/sections/AboutDetails';
 import { SkillGrid } from '@/components/sections/SkillGrid';
 import { Timeline } from '@/components/sections/Timeline';
@@ -50,8 +51,15 @@ export default function AboutPage() {
                 Get in touch
               </Button>
               {profile.cvUrl && (
-                <Button href={profile.cvUrl} download variant="secondary" size="sm" leadingIcon={<Download className="size-4" aria-hidden />}>
+                <Button
+                  href={downloadUrl(profile.cvUrl, cvFileName(profile.name))}
+                  download={cvFileName(profile.name)}
+                  variant="secondary"
+                  size="sm"
+                  leadingIcon={<Download className="size-4" aria-hidden />}
+                >
                   Download CV
+                  <span className="sr-only"> (PDF)</span>
                 </Button>
               )}
             </div>

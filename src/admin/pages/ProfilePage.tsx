@@ -167,7 +167,10 @@ export function Component() {
           />
         </FormSection>
 
-        <FormSection title="CV" description="Upload your CV as a PDF. The Download CV button is unavailable until a CV is published.">
+        <FormSection
+          title="CV"
+          description="Upload your CV as a PDF (up to 10 MB), Save, then Publish. The Download CV buttons on the homepage and About page appear once the CV is published; visitors get it as a PDF download. Use Replace file to update it or Remove to take the buttons off the site (after publishing). Until then it stays private — Preview lets you try the button with the draft."
+        >
           <DocumentField
             label="CV (PDF)"
             showLabel={false}

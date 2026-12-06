@@ -41,3 +41,16 @@ export function formatRange(start: string | null, end: string | null): string | 
 export function unique<T>(values: T[]): T[] {
   return Array.from(new Set(values));
 }
+
+/**
+ * Link that downloads a stored file instead of opening it. Supabase Storage sends
+ * the file as an attachment when the URL has a "download" parameter (its value is
+ * the saved file name; empty keeps the original name). Other links are unchanged.
+ */
+export function downloadUrl(href: string, fileName = ''): string {
+  if (!href.includes('/storage/v1/object/')) return href;
+  return `${href}${href.includes('?') ? '&' : '?'}download=${encodeURIComponent(fileName)}`;
+}
+
+/** "Wandana Herath" → "Wandana-Herath-CV.pdf" */
+export const cvFileName = (name: string) => `${name.trim().replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'CV'}-CV.pdf`;

@@ -80,6 +80,13 @@ Sign in at `https://wandana.vercel.app/admin`. Every list works the same way: **
 4. Add a **Contribution summary** (card), and optionally a longer write-up, a link, certificates and photos.
 5. **Save** → **Preview** → **Publish**.
 
+### Upload your CV (Download CV button)
+
+1. **Profile** → **CV** → **Upload PDF** (PDF only, up to 10 MB).
+2. **Save** → **Preview** to try the button with the draft → **Publish**.
+3. The **Download CV** button then appears on the homepage and the About page. Visitors get the file as a PDF download named after you (e.g. *Wandana-Herath-CV.pdf*).
+4. **Replace file** updates it. **Remove**, then save and publish, takes the buttons off the site. Without a published CV, no button is shown.
+
 ### Set a status
 
 Each project, Education entry and research entry can show a small status badge. A check-circle means **Completed**. A clock means **In Progress** (or **Early-stage**, for research). The text is always shown next to the icon.

@@ -2,7 +2,7 @@ import { ArrowRight, CheckCircle2, Download, ExternalLink, FileText, UserRound, 
 import { Link, useLoaderData } from 'react-router-dom';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { credentialTypeLabel, workStatusLabel } from '@/lib/labels';
-import { formatMonth } from '@/lib/utils';
+import { downloadUrl, formatMonth } from '@/lib/utils';
 import { cardGrid } from '@/lib/layout';
 import { credentialIcon } from '@/lib/credentialIcons';
 import { ProjectCard } from '@/components/cards/ProjectCard';
@@ -15,12 +15,6 @@ import { Media } from '@/components/ui/CoverArt';
 import { Reveal } from '@/components/ui/Reveal';
 import { GitHubIcon } from '@/components/ui/SocialIcon';
 import type { LoaderData, projectDetailLoader } from './loaders';
-
-/** Supabase Storage sends the file as a download (not a page) when the URL has a "download" parameter. */
-function downloadUrl(href: string): string {
-  if (!href.includes('/storage/v1/object/')) return href;
-  return `${href}${href.includes('?') ? '&' : '?'}download=`;
-}
 
 export default function ProjectDetailPage() {
   const { project: p, credentials, others } = useLoaderData() as LoaderData<typeof projectDetailLoader>;

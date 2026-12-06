@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight, Download, FolderKanban, GraduationCap } from 
 import { motion, useReducedMotion, type Variants } from 'motion/react';
 import { Link } from 'react-router-dom';
 import type { Profile, Project } from '@/types';
+import { cvFileName, downloadUrl } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
 import { StatusPill } from '@/components/ui/Badge';
 import { Container } from '@/components/ui/Container';
@@ -62,14 +63,17 @@ export function Hero({ profile, featured }: { profile: Profile; featured: Projec
             <Button to="/projects" size="lg" trailingIcon={<ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-0.5" aria-hidden />}>
               View My Work
             </Button>
-            {profile.cvUrl ? (
-              <Button href={profile.cvUrl} download variant="secondary" size="lg" leadingIcon={<Download className="size-4" aria-hidden />}>
+            {/* Shown once a CV is uploaded in /admin → Profile and published (or as a draft in preview). */}
+            {profile.cvUrl && (
+              <Button
+                href={downloadUrl(profile.cvUrl, cvFileName(profile.name))}
+                download={cvFileName(profile.name)}
+                variant="secondary"
+                size="lg"
+                leadingIcon={<Download className="size-4" aria-hidden />}
+              >
                 Download CV
-              </Button>
-            ) : (
-              <Button variant="secondary" size="lg" disabled title="CV coming soon" leadingIcon={<Download className="size-4" aria-hidden />}>
-                Download CV
-                <span className="sr-only"> (coming soon)</span>
+                <span className="sr-only"> (PDF)</span>
               </Button>
             )}
           </motion.div>
