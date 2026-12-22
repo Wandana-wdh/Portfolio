@@ -40,7 +40,7 @@ export function MediumAction({ article, className }: { article: Article; classNa
       href={article.url ?? siteConfig.mediumProfileUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={cn('group/medium inline-flex items-center gap-2 rounded-md text-sm font-medium text-accent', className)}
+      className={cn('group/medium -my-2.5 inline-flex items-center gap-2 rounded-md py-2.5 text-sm font-medium text-accent', className)}
     >
       <MediumIcon className="size-4" />
       {direct ? 'Read on Medium' : 'View my Medium profile'}

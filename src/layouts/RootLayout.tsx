@@ -2,6 +2,7 @@ import { MotionConfig } from 'motion/react';
 import { Outlet, ScrollRestoration, useRouteLoaderData } from 'react-router-dom';
 import { PreviewBanner } from '@/components/layout/PreviewBanner';
 import type { RootLoaderData } from '@/hooks/useProfile';
+import { BackToTop } from '@/components/layout/BackToTop';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
 import { NavigationProgress } from '@/components/layout/NavigationProgress';
@@ -25,6 +26,7 @@ export function RootLayout() {
         </main>
         <Footer />
       </div>
+      <BackToTop />
       <ScrollRestoration />
     </MotionConfig>
   );

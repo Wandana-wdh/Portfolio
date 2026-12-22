@@ -12,7 +12,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line bg-surface/60">
-      <Container className="py-14">
+      <Container className="pt-14 pb-24 sm:pb-14">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div className="max-w-sm">
             <Logo name={profile.name} />
@@ -23,10 +23,10 @@ export function Footer() {
 
           <nav aria-label="Footer">
             <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-fg-subtle">Navigate</h2>
-            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+            <ul className="mt-3 grid grid-cols-2 gap-x-6 text-sm md:mt-4 md:gap-y-2.5">
               {mainNav.map((item) => (
                 <li key={item.to}>
-                  <Link to={item.to} className="text-fg-muted transition-colors hover:text-accent">
+                  <Link to={item.to} className="inline-flex min-h-10 items-center text-fg-muted transition-colors hover:text-accent md:min-h-0">
                     {item.label}
                   </Link>
                 </li>
@@ -36,14 +36,14 @@ export function Footer() {
 
           <div>
             <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-fg-subtle">Connect</h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-3 text-sm md:mt-4 md:space-y-2.5">
               {profile.socials.map((s) => (
                 <li key={s.platform}>
                   <a
                     href={s.href}
                     target={s.platform === 'email' ? undefined : '_blank'}
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2.5 text-fg-muted transition-colors hover:text-accent"
+                    className="group inline-flex min-h-10 items-center gap-2.5 text-fg-muted md:min-h-0 transition-colors hover:text-accent"
                   >
                     <SocialIcon platform={s.platform} className="size-4" />
                     {s.label}

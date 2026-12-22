@@ -52,17 +52,17 @@ export function EntryCard({
       </Link>
 
       <div className="flex flex-1 flex-col p-6">
-        <Heading className="line-clamp-2 min-h-[2lh] text-xl font-semibold leading-snug">
+        <Heading className="line-clamp-2 text-xl sm:min-h-[2lh] font-semibold leading-snug">
           <Link to={href} className="transition-colors hover:text-accent">
             {title}
           </Link>
         </Heading>
-        <p className="mt-2 line-clamp-1 min-h-[1lh] text-sm text-fg-muted">{meta}</p>
-        <p className="mt-1 min-h-[1lh] truncate font-mono text-xs leading-5 text-fg-subtle">{when}</p>
-        <p className="mt-3 line-clamp-3 min-h-[3lh] text-sm leading-relaxed text-fg-muted">{summary}</p>
+        <p className="mt-2 line-clamp-1 text-sm sm:min-h-[1lh] text-fg-muted">{meta}</p>
+        <p className="mt-1 truncate font-mono sm:min-h-[1lh] text-xs leading-5 text-fg-subtle">{when}</p>
+        <p className="mt-3 line-clamp-3 text-sm sm:min-h-[3lh] leading-relaxed text-fg-muted">{summary}</p>
 
-        <div className="mt-auto pt-6">
-          <Link to={href} className="inline-flex items-center gap-1.5 text-sm font-medium text-accent" aria-label={`${actionLabel}: ${title}`}>
+        <div className="mt-auto pt-5 sm:pt-6">
+          <Link to={href} className="-my-2.5 inline-flex items-center gap-1.5 py-2.5 text-sm font-medium text-accent" aria-label={`${actionLabel}: ${title}`}>
             {actionLabel}
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
           </Link>

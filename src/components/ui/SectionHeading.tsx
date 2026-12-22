@@ -31,7 +31,7 @@ export function SectionHeading({ id, index, eyebrow, title, description, action,
       {action && (
         <Link
           to={action.to}
-          className="group inline-flex shrink-0 items-center gap-2 text-sm font-medium text-fg-muted transition-colors hover:text-accent"
+          className="group -my-2.5 inline-flex shrink-0 items-center gap-2 py-2.5 text-sm font-medium text-fg-muted transition-colors hover:text-accent"
         >
           {action.label}
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />

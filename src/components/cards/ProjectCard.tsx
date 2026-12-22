@@ -45,16 +45,16 @@ export function ProjectCard({ project, headingLevel = 'h3' }: { project: Project
       </Link>
 
       <div className="flex flex-1 flex-col p-5">
-        <Heading className="line-clamp-2 min-h-[2lh] text-lg font-semibold leading-snug">
+        <Heading className="line-clamp-2 text-lg sm:min-h-[2lh] font-semibold leading-snug">
           <Link to={href} className="transition-colors hover:text-accent">
             {project.title}
           </Link>
         </Heading>
         {/* The badge on the cover is hidden from screen readers with the rest of the image link. */}
         {project.status && <p className="sr-only">Status: {statusBadge[project.status].label}</p>}
-        <p className="mt-2 line-clamp-2 min-h-[2lh] text-sm leading-relaxed text-fg-muted">{project.summary}</p>
+        <p className="mt-2 line-clamp-2 text-sm sm:min-h-[2lh] leading-relaxed text-fg-muted">{project.summary}</p>
 
-        <ul className="mt-4 flex min-h-[1.5rem] flex-wrap content-start gap-1.5" aria-label="Technologies">
+        <ul className="mt-4 flex flex-wrap content-start gap-1.5 empty:mt-0 sm:min-h-[1.5rem] sm:empty:mt-4" aria-label="Technologies">
           {project.tech.slice(0, MAX_TAGS).map((t) => (
             <li key={t}>
               <TechTag>{t}</TechTag>
@@ -74,7 +74,7 @@ export function ProjectCard({ project, headingLevel = 'h3' }: { project: Project
         <div className="mt-auto flex h-13 items-center justify-between gap-4 pt-4">
           <Link
             to={href}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-accent"
+            className="-my-2.5 inline-flex items-center gap-1.5 py-2.5 text-sm font-medium text-accent"
             aria-label={`View details: ${project.title}`}
           >
             View Details
